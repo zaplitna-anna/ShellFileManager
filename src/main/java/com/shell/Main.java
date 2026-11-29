@@ -24,6 +24,8 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
+import com.shell.icons.AppIconProvider;
+
 public class Main extends Application {
     private static final Logger LOGGER =
             Logger.getLogger(Main.class.getName());
@@ -124,6 +126,7 @@ public class Main extends Application {
         );
 
         stage.setTitle("Shell — файловий менеджер");
+        AppIconProvider.applyTo(stage);
         stage.setMinWidth(900);
         stage.setMinHeight(600);
         stage.setScene(scene);

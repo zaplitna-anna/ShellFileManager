@@ -1,24 +1,36 @@
 package com.shell.view.dialog;
 
+import com.shell.icons.AppIconProvider;
 import com.shell.model.FileSystemItem;
 import com.shell.model.SearchMode;
+
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Objects;
 
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.SelectionMode;
+import javafx.scene.control.Separator;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.layout.*;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
-
-import java.nio.file.Path;
-import java.util.List;
-import java.util.Objects;
 
 public class SearchDialog {
 
@@ -57,6 +69,7 @@ public class SearchDialog {
             Window owner,
             Path directory
     ) {
+        AppIconProvider.applyTo(stage);
         stage.setTitle("Пошук файлів і каталогів");
         stage.initModality(Modality.APPLICATION_MODAL);
 
@@ -72,6 +85,9 @@ public class SearchDialog {
         );
 
         directoryLabel.setWrapText(true);
+
+        directoryLabel.getStyleClass().add("dialog-title");
+        directoryLabel.setMinHeight(Region.USE_PREF_SIZE);
 
         queryField.setPromptText(
                 "Введіть назву файлу або каталогу"
@@ -99,6 +115,8 @@ public class SearchDialog {
                 exactMatchCheckBox
         );
 
+        statusLabel.getStyleClass().add("dialog-status");
+
         HBox statusRow = new HBox(
                 10,
                 progressIndicator,
@@ -124,7 +142,8 @@ public class SearchDialog {
                 buttonRow
         );
 
-        root.setPadding(new Insets(15));
+        root.setPadding(new Insets(20));
+        root.getStyleClass().add("search-dialog");
 
         VBox.setVgrow(
                 resultsTable,
@@ -205,6 +224,10 @@ public class SearchDialog {
                         typeColumn,
                         pathColumn
                 )
+        );
+
+        resultsTable.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
         );
 
         resultsTable.getSelectionModel()

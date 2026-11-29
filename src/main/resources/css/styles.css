@@ -294,3 +294,337 @@
     -fx-font-size: 12px;
     -fx-background-radius: 5px;
 }
+
+/* Панель інструментів */
+.tool-bar .button {
+    -fx-min-height: 34px;
+    -fx-font-weight: 600;
+}
+
+/* Кнопки навігації */
+.navigation-button {
+    -fx-min-width: 34px;
+    -fx-pref-width: 34px;
+    -fx-max-width: 34px;
+
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+
+    -fx-padding: 0;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+/* Вибір диска та поле шляху */
+.drive-selector,
+.path-field {
+    -fx-min-height: 34px;
+    -fx-pref-height: 34px;
+}
+
+/* Активна файлова панель */
+.file-panel:active {
+    -fx-border-color: #8971b8;
+    -fx-background-color: #ffffff;
+}
+
+.file-panel:active .panel-status {
+    -fx-text-fill: #68508e;
+    -fx-font-weight: bold;
+}
+
+/* Виділення об'єктів */
+.file-panel:active .table-row-cell:filled:selected {
+    -fx-background-color: #dcd0f0;
+}
+
+/* Вирівнювання стовпців */
+.table-cell.name-column {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-cell.type-column {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-cell.size-column {
+    -fx-alignment: CENTER_RIGHT;
+    -fx-padding: 4px 10px;
+}
+
+.table-cell.date-column {
+    -fx-alignment: CENTER;
+}
+
+/* Заголовки стовпців */
+.table-view .column-header.size-column .label {
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.table-view .column-header.date-column .label {
+    -fx-alignment: CENTER;
+}
+
+/* Редагований список пошукових запитів */
+.combo-box:editable > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 7px 9px;
+}
+
+.combo-box > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+/* Прапорці */
+.check-box {
+    -fx-text-fill: #433653;
+}
+
+.check-box .box {
+    -fx-background-color: #fcfbff;
+    -fx-border-color: #ccc3e0;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #8971b8;
+    -fx-border-color: #8971b8;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+.check-box:focused .box {
+    -fx-border-color: #68508e;
+}
+
+/* Індикатори виконання */
+.progress-bar > .track {
+    -fx-background-color: #e5dff1;
+    -fx-background-radius: 5px;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: #8971b8;
+    -fx-background-radius: 5px;
+    -fx-background-insets: 0;
+}
+
+.progress-indicator {
+    -fx-progress-color: #8971b8;
+}
+
+
+/* Діалогові вікна повідомлень */
+.app-alert-dialog {
+    -fx-background-color: #efedf7;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Заголовок повідомлення */
+.app-alert-dialog > .header-panel {
+    -fx-background-color: #efedf7;
+    -fx-padding: 18px 20px 8px 20px;
+}
+
+.app-alert-dialog > .header-panel .label {
+    -fx-text-fill: #433653;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+/* Основний текст повідомлення */
+.app-alert-dialog > .content.label {
+    -fx-text-fill: #433653;
+    -fx-font-size: 13px;
+    -fx-padding: 8px 20px 20px 20px;
+    -fx-wrap-text: true;
+}
+
+/* Панель кнопок */
+.app-alert-dialog > .button-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 0 20px 16px 20px;
+}
+
+.app-alert-dialog .button {
+    -fx-min-width: 90px;
+    -fx-min-height: 34px;
+}
+
+
+/* Діалогові вікна файлових операцій */
+.file-operation-dialog {
+    -fx-background-color: #efedf7;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* Заголовок діалогового вікна */
+.file-operation-dialog > .header-panel {
+    -fx-background-color: #efedf7;
+    -fx-padding: 18px 20px 8px 20px;
+}
+
+.file-operation-dialog > .header-panel .label {
+    -fx-text-fill: #433653;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+/* Вміст діалогового вікна */
+.file-operation-dialog > .content {
+    -fx-padding: 8px 20px 12px 20px;
+}
+
+.file-operation-dialog .label {
+    -fx-text-fill: #433653;
+}
+
+/* Панель кнопок */
+.file-operation-dialog > .button-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 0 20px 16px 20px;
+}
+
+.file-operation-dialog .button {
+    -fx-min-width: 90px;
+    -fx-min-height: 34px;
+}
+
+/* Списки вибраних об'єктів */
+.file-operation-dialog .list-view {
+    -fx-background-color: #fcfbff;
+    -fx-background-insets: 0;
+
+    -fx-border-color: #ccc3e0;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+
+    -fx-padding: 2px;
+    -fx-fixed-cell-size: 29px;
+}
+
+.file-operation-dialog .list-cell {
+    -fx-background-color: #fcfbff;
+    -fx-text-fill: #433653;
+    -fx-padding: 4px 8px;
+}
+
+.file-operation-dialog .list-cell:filled:odd {
+    -fx-background-color: #f5f2fa;
+}
+
+.file-operation-dialog .list-cell:filled:selected {
+    -fx-background-color: #dcd0f0;
+    -fx-text-fill: #433653;
+}
+
+/* Перемикачі типу об'єкта */
+.file-operation-dialog .radio-button {
+    -fx-text-fill: #433653;
+}
+
+.file-operation-dialog .radio-button .radio {
+    -fx-background-color: #fcfbff;
+    -fx-background-insets: 0;
+
+    -fx-border-color: #ccc3e0;
+    -fx-border-radius: 50%;
+    -fx-background-radius: 50%;
+}
+
+.file-operation-dialog .radio-button:selected .radio {
+    -fx-border-color: #8971b8;
+}
+
+.file-operation-dialog .radio-button:selected .dot {
+    -fx-background-color: #8971b8;
+    -fx-background-insets: 0;
+}
+
+.file-operation-dialog .radio-button:focused .radio {
+    -fx-border-color: #68508e;
+}
+
+.file-operation-dialog .single-item-box {
+    -fx-background-color: #fcfbff;
+    -fx-border-color: #ccc3e0;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 10px;
+    -fx-text-fill: #433653;
+}
+
+
+/* Вікна пошуку та історії */
+.search-dialog,
+.search-history-dialog,
+.operation-history-dialog {
+    -fx-background-color: #efedf7;
+}
+
+/* Заголовки діалогових вікон */
+.dialog-title {
+    -fx-text-fill: #433653;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* Рядки стану діалогових вікон */
+.dialog-status {
+    -fx-text-fill: #786b8c;
+    -fx-font-size: 12px;
+}
+
+/* Кнопки діалогових вікон */
+.search-dialog .button,
+.search-history-dialog .button,
+.operation-history-dialog .button {
+    -fx-min-height: 34px;
+    -fx-min-width: 90px;
+}
+
+/* Поле пошукового запиту */
+.search-dialog .combo-box {
+    -fx-min-height: 34px;
+}
+
+/* Деталі файлових операцій */
+.operation-details {
+    -fx-background-color: #fcfbff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5px;
+
+    -fx-border-color: #ccc3e0;
+    -fx-border-radius: 5px;
+
+    -fx-text-fill: #433653;
+    -fx-highlight-fill: #d8c8ef;
+    -fx-highlight-text-fill: #433653;
+}
+
+.operation-details .content {
+    -fx-background-color: #fcfbff;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 10px;
+}
+
+.operation-details:focused {
+    -fx-border-color: #8971b8;
+}
+
+.operation-details .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.operation-details .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}

@@ -10,6 +10,7 @@ import com.shell.strategy.sorting.NameSortingStrategy;
 import com.shell.strategy.sorting.SizeSortingStrategy;
 import com.shell.strategy.sorting.TypeSortingStrategy;
 import com.shell.view.FilePanelView;
+import com.shell.view.dialog.AlertDialogs;
 
 import java.io.IOException;
 import java.nio.file.AccessDeniedException;
@@ -378,18 +379,18 @@ public class FilePanelController
     }
 
     private void showError(String title, String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
+        AlertDialogs alerts = new AlertDialogs(() ->
+                view.getScene() == null
+                        ? null
+                        : view.getScene().getWindow()
+        );
 
-        alert.setTitle("Помилка");
-        alert.setHeaderText(title);
-        alert.setContentText(message);
-
-        if (view.getScene() != null
-                && view.getScene().getWindow() != null) {
-            alert.initOwner(view.getScene().getWindow());
-        }
-
-        alert.showAndWait();
+        alerts.showAlert(
+                Alert.AlertType.ERROR,
+                "Помилка",
+                title,
+                message
+        );
     }
 
     public Path getCurrentDirectory() {

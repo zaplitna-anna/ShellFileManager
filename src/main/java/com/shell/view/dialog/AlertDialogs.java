@@ -1,5 +1,6 @@
 package com.shell.view.dialog;
 
+import com.shell.icons.AppIconProvider;
 import com.shell.util.OperationErrorFormatter;
 
 import java.util.Objects;
@@ -10,10 +11,13 @@ import java.util.logging.Logger;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.DialogPane;
 import javafx.scene.layout.Region;
+import javafx.stage.Stage;
 import javafx.stage.Window;
 
 public class AlertDialogs {
+
     private static final Logger LOGGER =
             Logger.getLogger(AlertDialogs.class.getName());
 
@@ -38,12 +42,10 @@ public class AlertDialogs {
         );
     }
 
-
     public void showOperationError(
             String header,
             Exception exception
     ) {
-
         LOGGER.log(Level.WARNING, header, exception);
 
         showAlert(
@@ -53,7 +55,6 @@ public class AlertDialogs {
                 OperationErrorFormatter.format(exception)
         );
     }
-
 
     public void showAlert(
             Alert.AlertType type,
@@ -66,10 +67,7 @@ public class AlertDialogs {
         alert.setTitle(title);
         alert.setHeaderText(header);
         alert.setContentText(message);
-
-        alert.getDialogPane().setMinHeight(
-                Region.USE_PREF_SIZE
-        );
+        alert.setGraphic(null);
 
         Window owner = ownerSupplier.get();
 
@@ -77,19 +75,30 @@ public class AlertDialogs {
             alert.initOwner(owner);
         }
 
-        alert.getDialogPane().getStylesheets().add(
+        DialogPane dialogPane = alert.getDialogPane();
+
+        dialogPane.setMinHeight(Region.USE_PREF_SIZE);
+        dialogPane.setPrefWidth(460);
+
+        dialogPane.getStylesheets().add(
                 Objects.requireNonNull(
                         getClass().getResource("/css/styles.css"),
                         "Не знайдено файл стилів styles.css."
                 ).toExternalForm()
         );
 
-        Button okButton = (Button) alert.getDialogPane()
-                .lookupButton(ButtonType.OK);
+        dialogPane.getStyleClass().add("app-alert-dialog");
+
+        Button okButton = (Button) dialogPane.lookupButton(
+                ButtonType.OK
+        );
 
         if (okButton != null) {
             okButton.setText("Гаразд");
         }
+
+        Stage stage = (Stage) dialogPane.getScene().getWindow();
+        AppIconProvider.applyTo(stage);
 
         alert.showAndWait();
     }

@@ -1,5 +1,6 @@
 package com.shell.view.dialog;
 
+import com.shell.icons.AppIconProvider;
 import com.shell.model.OperationProgress;
 import com.shell.observer.OperationProgressObserver;
 import com.shell.operation.CancellationToken;
@@ -32,7 +33,6 @@ public class OperationProgressDialog
     private final ProgressBar progressBar;
     private final Label percentLabel;
     private final Label currentPathLabel;
-    private final Label itemsLabel;
     private final Label bytesLabel;
     private final Button cancelButton;
 
@@ -50,6 +50,7 @@ public class OperationProgressDialog
         );
 
         stage = new Stage();
+        AppIconProvider.applyTo(stage);
 
         if (owner != null) {
             stage.initOwner(owner);
@@ -80,10 +81,6 @@ public class OperationProgressDialog
                 Region.USE_PREF_SIZE
         );
 
-        itemsLabel = new Label(
-                "Оброблено об'єктів: 0"
-        );
-
         bytesLabel = new Label(
                 "Оброблено даних: 0 Б"
         );
@@ -108,7 +105,6 @@ public class OperationProgressDialog
                 progressBar,
                 percentLabel,
                 currentPathLabel,
-                itemsLabel,
                 bytesLabel,
                 buttonBox
         );
@@ -214,20 +210,6 @@ public class OperationProgressDialog
                         ? "—"
                         : progress.currentPath())
         );
-
-        if (progress.totalItems() > 0) {
-            itemsLabel.setText(
-                    "Виконано етапів: "
-                            + progress.processedItems()
-                            + " із "
-                            + progress.totalItems()
-            );
-        } else {
-            itemsLabel.setText(
-                    "Виконано етапів: "
-                            + progress.processedItems()
-            );
-        }
 
         if (progress.totalBytes() > 0) {
             bytesLabel.setText(

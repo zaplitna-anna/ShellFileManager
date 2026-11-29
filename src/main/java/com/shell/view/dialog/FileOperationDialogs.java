@@ -18,6 +18,10 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.List;
 
+import com.shell.icons.AppIconProvider;
+
+import javafx.stage.Stage;
+
 public final class FileOperationDialogs {
 
     private FileOperationDialogs() {
@@ -79,8 +83,6 @@ public final class FileOperationDialogs {
                 new Label("Назва:"),
                 nameField
         );
-
-        content.setPadding(new Insets(10));
 
         dialog.getDialogPane().setContent(content);
 
@@ -193,19 +195,7 @@ public final class FileOperationDialogs {
                 cancelButtonType
         );
 
-        ListView<String> itemList = new ListView<>();
-
-        itemList.getItems().setAll(
-                items.stream()
-                        .map(FileSystemItem::getName)
-                        .toList()
-        );
-
-        itemList.setPrefHeight(
-                Math.min(150, items.size() * 30 + 5)
-        );
-
-        itemList.setMinHeight(Region.USE_PREF_SIZE);
+        Node itemsView = createItemsView(items);
 
         Label countLabel = new Label(
                 "Вибрано об'єктів: " + items.size()
@@ -224,11 +214,9 @@ public final class FileOperationDialogs {
         VBox content = new VBox(
                 12,
                 countLabel,
-                itemList,
+                itemsView,
                 warningLabel
         );
-
-        content.setPadding(new Insets(10));
 
         alert.getDialogPane().setContent(content);
 
@@ -289,17 +277,7 @@ public final class FileOperationDialogs {
                 "Вибрано об'єктів: " + items.size()
         );
 
-        ListView<String> itemList = new ListView<>();
-
-        itemList.getItems().setAll(
-                items.stream()
-                        .map(FileSystemItem::getName)
-                        .toList()
-        );
-
-        itemList.setPrefHeight(
-                Math.min(150, items.size() * 30 + 5)
-        );
+        Node itemsView = createItemsView(items);
 
         Label destinationLabel = new Label(
                 "Каталог призначення:"
@@ -316,12 +294,10 @@ public final class FileOperationDialogs {
         VBox content = new VBox(
                 12,
                 countLabel,
-                itemList,
+                itemsView,
                 destinationLabel,
                 pathLabel
         );
-
-        content.setPadding(new Insets(10));
 
         alert.getDialogPane().setContent(content);
 
@@ -369,17 +345,7 @@ public final class FileOperationDialogs {
                 "Вибрано об'єктів: " + items.size()
         );
 
-        ListView<String> itemList = new ListView<>();
-
-        itemList.getItems().setAll(
-                items.stream()
-                        .map(FileSystemItem::getName)
-                        .toList()
-        );
-
-        itemList.setPrefHeight(
-                Math.min(150, items.size() * 30 + 5)
-        );
+        Node itemsView = createItemsView(items);
 
         Label destinationLabel = new Label(
                 "Каталог призначення:"
@@ -405,13 +371,11 @@ public final class FileOperationDialogs {
         VBox content = new VBox(
                 12,
                 countLabel,
-                itemList,
+                itemsView,
                 destinationLabel,
                 pathLabel,
                 warningLabel
         );
-
-        content.setPadding(new Insets(10));
 
         alert.getDialogPane().setContent(content);
 
@@ -422,6 +386,33 @@ public final class FileOperationDialogs {
                 .isPresent();
     }
 
+    private static Node createItemsView(
+            List<FileSystemItem> items
+    ) {
+        List<String> names = items.stream()
+                .map(FileSystemItem::getName)
+                .toList();
+
+        if (names.size() == 1) {
+            Label singleItemLabel = new Label(names.getFirst());
+            singleItemLabel.setWrapText(true);
+            singleItemLabel.setMaxWidth(Double.MAX_VALUE);
+            singleItemLabel.setMinHeight(Region.USE_PREF_SIZE);
+            singleItemLabel.getStyleClass().add("single-item-box");
+
+            return singleItemLabel;
+        }
+
+        ListView<String> itemList = new ListView<>();
+        itemList.getItems().setAll(names);
+
+        itemList.setPrefHeight(
+                Math.min(150, items.size() * 30 + 5)
+        );
+        itemList.setMinHeight(Region.USE_PREF_SIZE);
+
+        return itemList;
+    }
 
     private static void configureDialog(
             Dialog<?> dialog,
@@ -431,7 +422,11 @@ public final class FileOperationDialogs {
             dialog.initOwner(owner);
         }
 
-        dialog.getDialogPane().getStylesheets().add(
+        dialog.setGraphic(null);
+
+        DialogPane dialogPane = dialog.getDialogPane();
+
+        dialogPane.getStylesheets().add(
                 Objects.requireNonNull(
                         FileOperationDialogs.class.getResource(
                                 "/css/styles.css"
@@ -440,9 +435,12 @@ public final class FileOperationDialogs {
                 ).toExternalForm()
         );
 
-        dialog.getDialogPane().getStyleClass()
-                .add("file-operation-dialog");
+        dialogPane.getStyleClass().add("file-operation-dialog");
 
-        dialog.getDialogPane().setPrefWidth(420);
+        dialogPane.setPrefWidth(480);
+        dialogPane.setMinHeight(Region.USE_PREF_SIZE);
+
+        Stage stage = (Stage) dialogPane.getScene().getWindow();
+        AppIconProvider.applyTo(stage);
     }
 }

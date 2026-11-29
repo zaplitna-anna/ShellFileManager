@@ -1,8 +1,14 @@
 package com.shell.view.dialog;
 
+import com.shell.icons.AppIconProvider;
 import com.shell.model.OperationHistoryEntry;
 import com.shell.model.OperationStatus;
 import com.shell.observer.FileSystemEventType;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Objects;
 
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -10,16 +16,21 @@ import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.layout.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.SelectionMode;
+import javafx.scene.control.Separator;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
-
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.List;
-import java.util.Objects;
 
 public class OperationHistoryDialog {
 
@@ -42,7 +53,7 @@ public class OperationHistoryDialog {
             Window owner,
             List<OperationHistoryEntry> history
     ) {
-
+        AppIconProvider.applyTo(stage);
         stage.setTitle("Журнал файлових операцій");
         stage.initModality(Modality.APPLICATION_MODAL);
 
@@ -60,9 +71,14 @@ public class OperationHistoryDialog {
         Label titleLabel =
                 new Label("Історія файлових операцій");
 
+        titleLabel.getStyleClass().add("dialog-title");
+
+        Label detailsTitle = new Label("Деталі операції");
+        detailsTitle.getStyleClass().add("dialog-title");
+
         VBox detailsSection = new VBox(
                 6,
-                new Label("Деталі операції"),
+                detailsTitle,
                 new Label("Початковий шлях:"),
                 sourceArea,
                 new Label("Шлях призначення:"),
@@ -74,6 +90,8 @@ public class OperationHistoryDialog {
         Label statusLabel = new Label(
                 "Усього записів: " + history.size()
         );
+
+        statusLabel.getStyleClass().add("dialog-status");
 
         Region spacer = new Region();
 
@@ -106,7 +124,8 @@ public class OperationHistoryDialog {
                 bottomRow
         );
 
-        root.setPadding(new Insets(15));
+        root.setPadding(new Insets(20));
+        root.getStyleClass().add("operation-history-dialog");
 
         VBox.setVgrow(
                 historyTable,
@@ -168,6 +187,7 @@ public class OperationHistoryDialog {
         );
 
         dateColumn.setPrefWidth(220);
+        dateColumn.getStyleClass().add("date-column");
 
         TableColumn<OperationHistoryEntry, String>
                 typeColumn = new TableColumn<>("Операція");
@@ -223,17 +243,17 @@ public class OperationHistoryDialog {
     }
 
     private void configureDetails() {
-
         configureTextArea(sourceArea);
         configureTextArea(destinationArea);
         configureTextArea(messageArea);
     }
 
     private void configureTextArea(TextArea area) {
-
         area.setEditable(false);
         area.setWrapText(true);
         area.setPrefRowCount(2);
+
+        area.getStyleClass().add("operation-details");
     }
 
     private void showDetails(

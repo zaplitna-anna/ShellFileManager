@@ -1,25 +1,35 @@
 package com.shell.view.dialog;
 
+import com.shell.icons.AppIconProvider;
 import com.shell.model.SearchHistoryEntry;
 import com.shell.model.SearchMode;
-
-import javafx.beans.property.ReadOnlyStringWrapper;
-import javafx.beans.property.ReadOnlyObjectWrapper;
-import javafx.collections.FXCollections;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.control.*;
-import javafx.scene.input.MouseButton;
-import javafx.scene.layout.*;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.Window;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
+
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.collections.FXCollections;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.SelectionMode;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
+import javafx.scene.input.MouseButton;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.stage.Window;
 
 public class SearchHistoryDialog {
 
@@ -43,7 +53,7 @@ public class SearchHistoryDialog {
             Window owner,
             List<SearchHistoryEntry> history
     ) {
-
+        AppIconProvider.applyTo(stage);
         stage.setTitle("Історія пошуку");
         stage.initModality(Modality.APPLICATION_MODAL);
 
@@ -61,9 +71,13 @@ public class SearchHistoryDialog {
         Label titleLabel =
                 new Label("Раніше виконані пошукові запити");
 
+        titleLabel.getStyleClass().add("dialog-title");
+
         Label statusLabel = new Label(
                 "Усього записів: " + history.size()
         );
+
+        statusLabel.getStyleClass().add("dialog-status");
 
         Region spacer = new Region();
 
@@ -89,7 +103,8 @@ public class SearchHistoryDialog {
                 bottomRow
         );
 
-        root.setPadding(new Insets(15));
+        root.setPadding(new Insets(20));
+        root.getStyleClass().add("search-history-dialog");
 
         VBox.setVgrow(
                 historyTable,
@@ -174,6 +189,8 @@ public class SearchHistoryDialog {
 
         dateColumn.setPrefWidth(180);
 
+        dateColumn.getStyleClass().add("date-column");
+
         historyTable.getColumns().setAll(
                 List.of(
                         queryColumn,
@@ -181,6 +198,10 @@ public class SearchHistoryDialog {
                         directoryColumn,
                         dateColumn
                 )
+        );
+
+        historyTable.setColumnResizePolicy(
+                TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
         );
 
         historyTable.getSelectionModel()

@@ -62,6 +62,12 @@ public class FilePanelView extends VBox {
 
     private void configureNavigationBar() {
         driveComboBox.setPrefWidth(85);
+        driveComboBox.getStyleClass().add("drive-selector");
+
+        parentButton.getStyleClass().add("navigation-button");
+        refreshButton.getStyleClass().add("navigation-button");
+
+        pathField.getStyleClass().add("path-field");
 
         pathField.setPromptText("Шлях до каталогу");
 
@@ -149,6 +155,10 @@ public class FilePanelView extends VBox {
                 )
         );
 
+        nameColumn.getStyleClass().add("name-column");
+        typeColumn.getStyleClass().add("type-column");
+        sizeColumn.getStyleClass().add("size-column");
+        dateColumn.getStyleClass().add("date-column");
         nameColumn.setPrefWidth(220);
         typeColumn.setPrefWidth(85);
         sizeColumn.setPrefWidth(90);
