@@ -40,7 +40,6 @@ public class FileOperationService {
     private final CommandInvoker commandInvoker;
     private final FileSystemEventPublisher eventPublisher;
 
-
     public FileOperationService(
             FileSystemFacade fileSystemFacade,
             CommandInvoker commandInvoker,
@@ -65,7 +64,6 @@ public class FileOperationService {
                 "Видавець подій не може бути null."
         );
     }
-
 
     public void createFile(
             Path directory,
@@ -96,7 +94,6 @@ public class FileOperationService {
         );
     }
 
-
     public void createDirectory(
             Path directory,
             String name
@@ -125,7 +122,6 @@ public class FileOperationService {
                 )
         );
     }
-
 
     public void rename(
             Path source,
@@ -195,7 +191,6 @@ public class FileOperationService {
                             context
                     )
             );
-
         } finally {
             eventPublisher.notifyObservers(
                     new FileSystemEvent(
@@ -236,7 +231,6 @@ public class FileOperationService {
                             context
                     )
             );
-
         } finally {
             eventPublisher.notifyObservers(
                     new FileSystemEvent(
@@ -277,7 +271,6 @@ public class FileOperationService {
                             context
                     )
             );
-
         } finally {
             eventPublisher.notifyObservers(
                     new FileSystemEvent(

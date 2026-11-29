@@ -42,7 +42,6 @@ public class FileTransferHandler {
         );
     }
 
-
     public void validateTransfer(
             List<Path> sourcePaths,
             Path destinationDirectory,
@@ -168,12 +167,10 @@ public class FileTransferHandler {
                 throw new FileAlreadyExistsException(
                         target.toString()
                 );
-
             } catch (NoSuchFileException exception) {
             }
         }
     }
-
 
     public void validateFreeSpace(
             Path destinationDirectory,
@@ -200,7 +197,6 @@ public class FileTransferHandler {
             );
         }
     }
-
 
     public void copy(
             Path source,
@@ -317,7 +313,6 @@ public class FileTransferHandler {
                     target,
                     context
             );
-
         } else {
             copyFileWithProgress(
                     normalizedSource,
@@ -443,7 +438,6 @@ public class FileTransferHandler {
 
             context.markFileSystemChanged();
             context.addProcessedItems(1);
-
         } else {
             copy(
                     normalizedSource,
@@ -645,13 +639,11 @@ public class FileTransferHandler {
                             LinkOption.NOFOLLOW_LINKS
                     )
             );
-
         } catch (IOException | RuntimeException exception) {
 
             if (targetCreated) {
                 try {
                     Files.deleteIfExists(target);
-
                 } catch (IOException
                          | SecurityException cleanupException) {
 

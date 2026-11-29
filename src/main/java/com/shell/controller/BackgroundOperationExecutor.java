@@ -128,7 +128,6 @@ public class BackgroundOperationExecutor {
                         errorHeader,
                         exception
                 );
-
             } else {
                 LOGGER.log(
                         Level.SEVERE,
@@ -159,7 +158,6 @@ public class BackgroundOperationExecutor {
 
             progressDialog.show();
             thread.start();
-
         } catch (RuntimeException exception) {
             finishOperation(progressPublisher, progressDialog);
 

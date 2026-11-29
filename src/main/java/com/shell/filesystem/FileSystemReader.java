@@ -56,7 +56,6 @@ public class FileSystemReader {
             for (Path path : stream) {
                 try {
                     items.add(getFileInfo(path));
-
                 } catch (IOException exception) {
 
                     LOGGER.log(
@@ -68,14 +67,12 @@ public class FileSystemReader {
                     );
                 }
             }
-
         } catch (DirectoryIteratorException exception) {
             throw exception.getCause();
         }
 
         return items;
     }
-
 
     public List<FileSystemItem> search(
             Path directory,
@@ -142,7 +139,6 @@ public class FileSystemReader {
 
                                     return FileVisitResult.SKIP_SUBTREE;
                                 }
-
                             } catch (IOException exception) {
 
                                 LOGGER.log(
@@ -238,7 +234,6 @@ public class FileSystemReader {
         return results;
     }
 
-
     public FileSystemItem getFileInfo(Path path)
             throws IOException {
 
@@ -286,7 +281,6 @@ public class FileSystemReader {
         );
     }
 
-
     private void addSearchResult(
             Path path,
             String query,
@@ -302,7 +296,6 @@ public class FileSystemReader {
 
         try {
             results.add(getFileInfo(path));
-
         } catch (IOException exception) {
 
             LOGGER.log(

@@ -42,7 +42,6 @@ public class Main extends Application {
                     "Базу даних успішно ініціалізовано: {0}",
                     databaseManager.getDatabasePath()
             );
-
         } catch (IOException | SQLException | SecurityException exception) {
 
             LOGGER.log(
@@ -65,7 +64,6 @@ public class Main extends Application {
 
             return;
         }
-
 
         FileSystemFacade fileSystemFacade =
                 new FileSystemFacade();
@@ -113,7 +111,6 @@ public class Main extends Application {
                         eventPublisher,
                         searchService
                 );
-
 
         Scene scene = new Scene(mainView, 1200, 750);
 

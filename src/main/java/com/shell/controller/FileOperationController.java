@@ -69,7 +69,6 @@ public class FileOperationController {
                                     directory,
                                     result.name()
                             );
-
                         } else {
                             fileOperationService.createFile(
                                     directory,
@@ -81,7 +80,6 @@ public class FileOperationController {
                                 "Створено об'єкт: "
                                         + result.name()
                         );
-
                     } catch (IOException
                              | SecurityException
                              | InvalidPathException e) {
@@ -137,7 +135,6 @@ public class FileOperationController {
                                 + " → "
                                 + newName
                 );
-
             } catch (IOException
                      | SecurityException
                      | InvalidPathException e) {
@@ -205,11 +202,9 @@ public class FileOperationController {
                         destinationDirectory
                 );
 
-
         if (!confirmed) {
             return;
         }
-
 
         executor.executeInBackground(
                 context -> fileOperationService.copy(
@@ -284,7 +279,6 @@ public class FileOperationController {
             return;
         }
 
-
         executor.executeInBackground(
                 context -> fileOperationService.move(
                         sourcePaths,
@@ -335,7 +329,6 @@ public class FileOperationController {
             return;
         }
 
-
         executor.executeInBackground(
                 context -> fileOperationService.delete(
                         paths,
@@ -362,7 +355,6 @@ public class FileOperationController {
                     "Запит на відкриття файлу: "
                             + item.getName()
             );
-
         } catch (IOException
                  | SecurityException
                  | IllegalArgumentException

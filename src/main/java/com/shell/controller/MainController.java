@@ -175,7 +175,6 @@ public class MainController {
         return false;
     }
 
-
     private void configureMenuEvents() {
         view.getExitMenuItem().setOnAction(event -> {
             if (!isOperationRunning()) {
@@ -193,7 +192,6 @@ public class MainController {
                     }
                 });
     }
-
 
     private void configureOperationEvents() {
         view.getCreateButton().setOnAction(
@@ -237,7 +235,6 @@ public class MainController {
         );
     }
 
-
     private void configureSearchEvents() {
         view.getSearchButton().setOnAction(event -> {
             if (!isOperationRunning()) {
@@ -258,7 +255,6 @@ public class MainController {
         });
     }
 
-
     private void configureKeyboardEvents() {
         view.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             if (isOperationRunning()) {
@@ -274,7 +270,6 @@ public class MainController {
 
                 switchActivePanel();
                 event.consume();
-
             } else if (event.getCode() == KeyCode.F2
                     && !event.isControlDown()
                     && !event.isAltDown()
@@ -328,7 +323,6 @@ public class MainController {
             view.getRightPanel()
                     .getFileTable()
                     .requestFocus();
-
         } else {
 
             setActivePanel(leftController);

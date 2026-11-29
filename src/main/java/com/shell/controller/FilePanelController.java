@@ -97,7 +97,6 @@ public class FilePanelController
             }
         });
 
-
         view.getFileTable().setRowFactory(tableView -> {
             TableRow<FileSystemItem> row = new TableRow<>();
 
@@ -112,7 +111,6 @@ public class FilePanelController
 
             return row;
         });
-
 
         view.getFileTable().addEventFilter(
                 KeyEvent.KEY_PRESSED,
@@ -136,7 +134,6 @@ public class FilePanelController
         );
     }
 
-
     private void configureSorting() {
         TableView<FileSystemItem> table = view.getFileTable();
 
@@ -153,22 +150,18 @@ public class FilePanelController
                 sortingContext.setStrategy(
                         new NameSortingStrategy()
                 );
-
             } else if (column == view.getTypeColumn()) {
                 sortingContext.setStrategy(
                         new TypeSortingStrategy()
                 );
-
             } else if (column == view.getSizeColumn()) {
                 sortingContext.setStrategy(
                         new SizeSortingStrategy()
                 );
-
             } else if (column == view.getDateColumn()) {
                 sortingContext.setStrategy(
                         new DateSortingStrategy()
                 );
-
             } else {
                 return false;
             }
@@ -249,7 +242,6 @@ public class FilePanelController
                     table.requestFocus();
                 }
             }
-
         } catch (AccessDeniedException | SecurityException e) {
             restoreNavigationControls();
 
@@ -257,7 +249,6 @@ public class FilePanelController
                     "Не вдалося відкрити каталог",
                     "Немає прав доступу до каталогу: " + directory
             );
-
         } catch (NoSuchFileException e) {
             restoreNavigationControls();
 
@@ -265,7 +256,6 @@ public class FilePanelController
                     "Не вдалося відкрити каталог",
                     "Каталог не існує: " + directory
             );
-
         } catch (IOException e) {
             restoreNavigationControls();
 
@@ -280,7 +270,6 @@ public class FilePanelController
         }
     }
 
-
     public void navigateToItem(Path itemPath) {
         if (itemPath == null) {
             return;
@@ -293,7 +282,6 @@ public class FilePanelController
             navigateTo(parent, normalizedPath);
         }
     }
-
 
     public void navigateToParent() {
         if (currentDirectory == null) {
@@ -331,7 +319,6 @@ public class FilePanelController
             }
 
             navigateTo(path);
-
         } catch (InvalidPathException e) {
             restoreNavigationControls();
 
@@ -362,7 +349,6 @@ public class FilePanelController
                     currentDirectory == null
                             || currentDirectory.getParent() == null
             );
-
         } finally {
             updatingDriveSelection = false;
         }
@@ -418,7 +404,6 @@ public class FilePanelController
         }
     }
 
-
     @Override
     public void onFileSystemChanged(FileSystemEvent event) {
         if (Platform.isFxApplicationThread()) {
@@ -429,7 +414,6 @@ public class FilePanelController
             );
         }
     }
-
 
     private void handleFileSystemEvent(FileSystemEvent event) {
         if (currentDirectory == null) {
@@ -446,7 +430,6 @@ public class FilePanelController
         }
     }
 
-
     private void handleDirectoryContentChanged(
             FileSystemEvent event
     ) {
@@ -456,7 +439,6 @@ public class FilePanelController
             refresh();
         }
     }
-
 
     private void handleRenameEvent(FileSystemEvent event) {
         if (event.affectedPaths().isEmpty()
@@ -473,7 +455,6 @@ public class FilePanelController
                     oldPath.relativize(currentDirectory);
 
             navigateTo(newPath.resolve(relativePath));
-
         } else if (currentDirectory.equals(
                 event.sourceDirectory()
         ) || currentDirectory.equals(
@@ -483,7 +464,6 @@ public class FilePanelController
             refresh();
         }
     }
-
 
     private void handleRemoveOrMoveEvent(
             FileSystemEvent event
@@ -502,7 +482,6 @@ public class FilePanelController
             refreshOrNavigateToAvailableDirectory();
         }
     }
-
 
     private void refreshOrNavigateToAvailableDirectory() {
         if (currentDirectory == null) {

@@ -24,7 +24,6 @@ public class DatabaseManager {
 
             applicationDirectory =
                     Path.of(localAppData, "Shell");
-
         } else {
             applicationDirectory =
                     Path.of(

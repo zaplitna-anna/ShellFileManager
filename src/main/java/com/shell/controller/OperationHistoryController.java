@@ -65,7 +65,6 @@ public class OperationHistoryController {
                     );
 
             dialog.showAndWait();
-
         } catch (SQLException exception) {
             LOGGER.log(
                     Level.WARNING,

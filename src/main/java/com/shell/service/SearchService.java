@@ -80,7 +80,6 @@ public class SearchService {
                     mode,
                     directory
             );
-
         } catch (SQLException exception) {
 
             LOGGER.log(

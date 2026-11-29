@@ -36,7 +36,6 @@ public class FileSystemEventPublisher {
         for (FileSystemObserver observer : observers) {
             try {
                 observer.onFileSystemChanged(event);
-
             } catch (RuntimeException exception) {
                 LOGGER.log(
                         Level.WARNING,

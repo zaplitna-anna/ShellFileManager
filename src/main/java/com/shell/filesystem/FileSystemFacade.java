@@ -40,7 +40,6 @@ public class FileSystemFacade {
         return reader.listDirectory(directory);
     }
 
-
     public List<FileSystemItem> search(
             Path directory,
             String query,
@@ -177,7 +176,6 @@ public class FileSystemFacade {
     ) throws IOException {
         return workloadCalculator.calculateMoveWorkload(sourcePaths, destinationDirectory, context);
     }
-
 
     public void validateTransfer(
             List<Path> sourcePaths,

@@ -101,7 +101,6 @@ public class FilePanelView extends VBox {
         );
     }
 
-
     private void configureTable() {
         nameColumn.setCellValueFactory(cell ->
                 new ReadOnlyStringWrapper(

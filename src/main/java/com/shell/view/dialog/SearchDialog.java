@@ -345,7 +345,6 @@ public class SearchDialog {
                 : SearchMode.PARTIAL;
     }
 
-
     public void setQuery(String query) {
         queryField.setValue(query);
         queryField.getEditor().setText(query);
@@ -356,7 +355,6 @@ public class SearchDialog {
                 mode == SearchMode.EXACT
         );
     }
-
 
     public FileSystemItem getSelectedItem() {
         return resultsTable.getSelectionModel()

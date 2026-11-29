@@ -57,7 +57,6 @@ public class WorkloadCalculator {
         );
     }
 
-
     public OperationWorkload calculateMoveWorkload(
             List<Path> sourcePaths,
             Path destinationDirectory,
@@ -97,7 +96,6 @@ public class WorkloadCalculator {
 
             if (sourceStore.equals(destinationStore)) {
                 totalItems++;
-
             } else {
                 OperationWorkload workload =
                         calculatePathWorkload(
@@ -115,7 +113,6 @@ public class WorkloadCalculator {
                 totalItems
         );
     }
-
 
     private OperationWorkload calculatePathWorkload(
             Path path,

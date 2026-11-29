@@ -65,7 +65,6 @@ public class SearchController {
         );
     }
 
-
     public void handleSearch() {
         FilePanelController panel =
                 activeControllerSupplier.get();
@@ -88,7 +87,6 @@ public class SearchController {
                 SearchMode.PARTIAL
         );
     }
-
 
     public void handleSearchHistory() {
         try {
@@ -127,7 +125,6 @@ public class SearchController {
                     entry.query(),
                     entry.searchMode()
             );
-
         } catch (SQLException exception) {
             LOGGER.log(
                     Level.WARNING,
@@ -141,7 +138,6 @@ public class SearchController {
             );
         }
     }
-
 
     private void showSearchDialog(
             FilePanelController panel,
@@ -207,7 +203,6 @@ public class SearchController {
         dialog.showAndWait();
     }
 
-
     private void loadPreviousQueries(SearchDialog dialog) {
         try {
             List<String> queries = searchService.getSearchHistory()
@@ -217,7 +212,6 @@ public class SearchController {
                     .toList();
 
             dialog.setPreviousQueries(queries);
-
         } catch (SQLException exception) {
             LOGGER.log(
                     Level.WARNING,
@@ -340,7 +334,6 @@ public class SearchController {
 
             thread.setDaemon(true);
             thread.start();
-
         } catch (RuntimeException exception) {
 
             finishSearch(dialog);

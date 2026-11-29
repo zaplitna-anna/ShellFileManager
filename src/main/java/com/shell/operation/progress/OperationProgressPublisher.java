@@ -43,7 +43,6 @@ public class OperationProgressPublisher {
         for (OperationProgressObserver observer : observers) {
             try {
                 observer.onProgressChanged(progress);
-
             } catch (RuntimeException exception) {
                 LOGGER.log(
                         Level.WARNING,

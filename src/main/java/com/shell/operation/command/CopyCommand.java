@@ -93,7 +93,6 @@ public class CopyCommand implements FileCommand {
                         context
                 );
             }
-
         } finally {
             context.publishFinalProgress();
         }

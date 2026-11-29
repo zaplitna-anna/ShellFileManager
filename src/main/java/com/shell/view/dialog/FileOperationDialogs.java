@@ -172,7 +172,6 @@ public final class FileOperationDialogs {
         return dialog.showAndWait();
     }
 
-
     public static boolean showDeleteConfirmation(
             Window owner,
             List<FileSystemItem> items
@@ -248,7 +247,6 @@ public final class FileOperationDialogs {
                 .isPresent();
     }
 
-
     public static boolean showCopyConfirmation(
             Window owner,
             List<FileSystemItem> items,
@@ -315,7 +313,6 @@ public final class FileOperationDialogs {
                 .filter(result -> result == copyButtonType)
                 .isPresent();
     }
-
 
     public static boolean showMoveConfirmation(
             Window owner,

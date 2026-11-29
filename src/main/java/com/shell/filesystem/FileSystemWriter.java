@@ -116,7 +116,6 @@ public class FileSystemWriter {
                     normalizedPath,
                     context
             );
-
         } else {
             context.setCurrentPath(normalizedPath);
             context.checkCancellation();

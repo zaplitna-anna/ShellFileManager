@@ -112,7 +112,6 @@ public class OperationContext {
         );
     }
 
-
     private void publishProgress() {
         long currentTime = System.nanoTime();
 

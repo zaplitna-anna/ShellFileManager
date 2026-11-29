@@ -188,7 +188,6 @@ public class OperationProgressDialog
                         "Підрахунок обсягу роботи..."
                 );
                 percentLabel.setText("—");
-
             } else {
                 statusLabel.setText(
                         "Виконання файлової операції..."

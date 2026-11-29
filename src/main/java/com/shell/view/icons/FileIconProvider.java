@@ -31,7 +31,6 @@ public final class FileIconProvider {
     private FileIconProvider() {
     }
 
-
     public static Node createIcon(FileSystemItem item) {
         if (item.isDirectory()) {
             return createSvgIcon(

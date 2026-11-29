@@ -70,7 +70,6 @@ public class DeleteCommand implements FileCommand {
                         context
                 );
             }
-
         } finally {
             context.publishFinalProgress();
         }
