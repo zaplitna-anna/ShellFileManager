@@ -1,17 +1,17 @@
 package com.shell.filesystem;
 
-import com.shell.operation.OperationContext;
 import com.shell.model.OperationWorkload;
+import com.shell.operation.OperationContext;
 
 import java.io.IOException;
+import java.nio.file.FileStore;
+import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.FileVisitResult;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
-import java.util.Objects;
-import java.nio.file.FileStore;
 import java.util.List;
+import java.util.Objects;
 
 public class WorkloadCalculator {
 

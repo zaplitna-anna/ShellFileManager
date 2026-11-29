@@ -1,11 +1,14 @@
 package com.shell.controller;
 
-import com.shell.observer.FileSystemEventPublisher;
+import com.shell.filesystem.event.FileSystemEventPublisher;
 import com.shell.service.FileOperationService;
 import com.shell.service.NavigationService;
+import com.shell.service.SearchService;
 import com.shell.view.FilePanelView;
 import com.shell.view.MainView;
 import com.shell.view.dialog.AlertDialogs;
+
+import java.util.Objects;
 
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -15,10 +18,6 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Window;
-
-import java.util.Objects;
-
-import com.shell.service.SearchService;
 
 public class MainController {
     private static final PseudoClass ACTIVE_PANEL =
@@ -178,7 +177,6 @@ public class MainController {
 
 
     private void configureMenuEvents() {
-
         view.getExitMenuItem().setOnAction(event -> {
             if (!isOperationRunning()) {
                 Platform.exit();
@@ -241,7 +239,6 @@ public class MainController {
 
 
     private void configureSearchEvents() {
-
         view.getSearchButton().setOnAction(event -> {
             if (!isOperationRunning()) {
                 searchController.handleSearch();

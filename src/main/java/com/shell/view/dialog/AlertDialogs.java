@@ -1,7 +1,7 @@
 package com.shell.view.dialog;
 
-import com.shell.icons.AppIconProvider;
 import com.shell.util.OperationErrorFormatter;
+import com.shell.view.icons.AppIconProvider;
 
 import java.util.Objects;
 import java.util.function.Supplier;

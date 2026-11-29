@@ -1,22 +1,22 @@
 package com.shell.service;
 
-import com.shell.command.CommandInvoker;
-import com.shell.command.CopyCommand;
-import com.shell.command.CreateDirectoryCommand;
-import com.shell.command.CreateFileCommand;
-import com.shell.command.DeleteCommand;
-import com.shell.command.FileCommand;
-import com.shell.command.MoveCommand;
-import com.shell.command.OpenCommand;
-import com.shell.command.RenameCommand;
 import com.shell.database.OperationHistoryRepository;
-import com.shell.facade.FileSystemFacade;
+import com.shell.filesystem.FileSystemFacade;
+import com.shell.filesystem.event.FileSystemEvent;
+import com.shell.filesystem.event.FileSystemEventPublisher;
+import com.shell.filesystem.event.FileSystemEventType;
 import com.shell.model.OperationHistoryEntry;
 import com.shell.model.OperationStatus;
-import com.shell.observer.FileSystemEvent;
-import com.shell.observer.FileSystemEventPublisher;
-import com.shell.observer.FileSystemEventType;
 import com.shell.operation.OperationContext;
+import com.shell.operation.command.CommandInvoker;
+import com.shell.operation.command.CopyCommand;
+import com.shell.operation.command.CreateDirectoryCommand;
+import com.shell.operation.command.CreateFileCommand;
+import com.shell.operation.command.DeleteCommand;
+import com.shell.operation.command.FileCommand;
+import com.shell.operation.command.MoveCommand;
+import com.shell.operation.command.OpenCommand;
+import com.shell.operation.command.RenameCommand;
 import com.shell.util.OperationErrorFormatter;
 
 import java.io.IOException;
@@ -345,7 +345,6 @@ public class FileOperationService {
                 .collect(Collectors.joining(System.lineSeparator()));
     }
 
-    // Зберігаємо навіть некоректну введену назву, не створюючи Path до перевірки.
     private String requestedPath(Path directory, String name) {
         if (directory == null) {
             return name;

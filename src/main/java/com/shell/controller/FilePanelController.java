@@ -1,14 +1,14 @@
 package com.shell.controller;
 
+import com.shell.filesystem.event.FileSystemEvent;
+import com.shell.filesystem.event.FileSystemObserver;
 import com.shell.model.FileSystemItem;
-import com.shell.observer.FileSystemEvent;
-import com.shell.observer.FileSystemObserver;
 import com.shell.service.NavigationService;
-import com.shell.strategy.sorting.DateSortingStrategy;
-import com.shell.strategy.sorting.FileSortingContext;
-import com.shell.strategy.sorting.NameSortingStrategy;
-import com.shell.strategy.sorting.SizeSortingStrategy;
-import com.shell.strategy.sorting.TypeSortingStrategy;
+import com.shell.sorting.DateSortingStrategy;
+import com.shell.sorting.FileSortingContext;
+import com.shell.sorting.NameSortingStrategy;
+import com.shell.sorting.SizeSortingStrategy;
+import com.shell.sorting.TypeSortingStrategy;
 import com.shell.view.FilePanelView;
 import com.shell.view.dialog.AlertDialogs;
 
@@ -537,7 +537,6 @@ public class FilePanelController
                 "Не вдалося знайти доступний каталог."
         );
     }
-
 
     public List<FileSystemItem> getSelectedItems() {
         return view.getSelectedItems();

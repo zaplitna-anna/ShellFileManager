@@ -5,15 +5,15 @@ import com.shell.service.FileOperationService;
 import com.shell.view.dialog.AlertDialogs;
 import com.shell.view.dialog.OperationHistoryDialog;
 
-import javafx.scene.control.Alert;
-import javafx.stage.Window;
-
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import javafx.scene.control.Alert;
+import javafx.stage.Window;
 
 public class OperationHistoryController {
 
@@ -54,7 +54,6 @@ public class OperationHistoryController {
     }
 
     public void handleOperationHistory() {
-
         try {
             List<OperationHistoryEntry> history =
                     fileOperationService.getOperationHistory();
@@ -68,7 +67,6 @@ public class OperationHistoryController {
             dialog.showAndWait();
 
         } catch (SQLException exception) {
-
             LOGGER.log(
                     Level.WARNING,
                     "Не вдалося отримати "

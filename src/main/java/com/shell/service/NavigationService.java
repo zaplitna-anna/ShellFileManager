@@ -1,6 +1,6 @@
 package com.shell.service;
 
-import com.shell.facade.FileSystemFacade;
+import com.shell.filesystem.FileSystemFacade;
 import com.shell.model.FileSystemItem;
 
 import java.io.IOException;
@@ -48,17 +48,6 @@ public class NavigationService {
         return path != null
                 && fileSystemFacade.isDirectory(path)
                 && fileSystemFacade.isReadable(path);
-    }
-
-    public boolean isSameDirectory(
-            Path firstPath,
-            Path secondPath
-    ) throws IOException {
-
-        return fileSystemFacade.isSameFile(
-                firstPath,
-                secondPath
-        );
     }
 
     public Path getRealDirectoryPath(Path directory)

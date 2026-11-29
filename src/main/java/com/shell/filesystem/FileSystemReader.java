@@ -3,7 +3,7 @@ package com.shell.filesystem;
 import com.shell.model.FileSystemItem;
 import com.shell.model.FileSystemItemType;
 import com.shell.operation.CancellationToken;
-import com.shell.strategy.search.SearchStrategy;
+import com.shell.search.SearchStrategy;
 
 import java.io.IOException;
 import java.nio.file.AccessDeniedException;
@@ -234,9 +234,7 @@ public class FileSystemReader {
                     }
                 }
         );
-
         cancellationToken.checkCancellation();
-
         return results;
     }
 

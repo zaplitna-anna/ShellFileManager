@@ -1,7 +1,7 @@
 package com.shell.operation;
 
 import com.shell.model.OperationProgress;
-import com.shell.observer.OperationProgressPublisher;
+import com.shell.operation.progress.OperationProgressPublisher;
 
 import java.nio.file.Path;
 import java.util.Objects;

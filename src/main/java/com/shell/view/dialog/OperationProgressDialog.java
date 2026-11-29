@@ -1,9 +1,9 @@
 package com.shell.view.dialog;
 
-import com.shell.icons.AppIconProvider;
 import com.shell.model.OperationProgress;
-import com.shell.observer.OperationProgressObserver;
 import com.shell.operation.CancellationToken;
+import com.shell.operation.progress.OperationProgressObserver;
+import com.shell.view.icons.AppIconProvider;
 
 import java.util.Locale;
 import java.util.Objects;
@@ -84,6 +84,8 @@ public class OperationProgressDialog
         bytesLabel = new Label(
                 "Оброблено даних: 0 Б"
         );
+        bytesLabel.setVisible(false);
+        bytesLabel.setManaged(false);
 
         cancelButton = new Button("Скасувати");
 
@@ -182,19 +184,15 @@ public class OperationProgressDialog
             progressBar.setProgress(value);
 
             if (value < 0) {
-
                 statusLabel.setText(
                         "Підрахунок обсягу роботи..."
                 );
-
                 percentLabel.setText("—");
 
             } else {
-
                 statusLabel.setText(
                         "Виконання файлової операції..."
                 );
-
                 percentLabel.setText(
                         Math.min(
                                 99,
@@ -211,7 +209,12 @@ public class OperationProgressDialog
                         : progress.currentPath())
         );
 
-        if (progress.totalBytes() > 0) {
+        boolean hasBytes = progress.totalBytes() > 0;
+
+        bytesLabel.setVisible(hasBytes);
+        bytesLabel.setManaged(hasBytes);
+
+        if (hasBytes) {
             bytesLabel.setText(
                     "Оброблено даних: "
                             + formatBytes(
@@ -220,13 +223,6 @@ public class OperationProgressDialog
                             + " із "
                             + formatBytes(
                             progress.totalBytes()
-                    )
-            );
-        } else {
-            bytesLabel.setText(
-                    "Оброблено даних: "
-                            + formatBytes(
-                            progress.processedBytes()
                     )
             );
         }

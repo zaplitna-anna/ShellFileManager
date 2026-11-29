@@ -1,9 +1,9 @@
 package com.shell.view.dialog;
 
-import com.shell.icons.AppIconProvider;
+import com.shell.filesystem.event.FileSystemEventType;
 import com.shell.model.OperationHistoryEntry;
 import com.shell.model.OperationStatus;
-import com.shell.observer.FileSystemEventType;
+import com.shell.view.icons.AppIconProvider;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;

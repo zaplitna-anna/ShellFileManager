@@ -1,6 +1,6 @@
 package com.shell.model;
 
-import com.shell.observer.FileSystemEventType;
+import com.shell.filesystem.event.FileSystemEventType;
 
 import java.time.LocalDateTime;
 

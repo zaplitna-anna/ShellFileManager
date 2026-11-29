@@ -20,21 +20,6 @@ public class FileSystemValidator {
         return Files.isReadable(path);
     }
 
-    public boolean isWritable(Path path) {
-        return Files.isWritable(path);
-    }
-
-    public boolean isSameFile(
-            Path firstPath,
-            Path secondPath
-    ) throws IOException {
-
-        return Files.isSameFile(
-                firstPath,
-                secondPath
-        );
-    }
-
     public Path getRealPath(Path path)
             throws IOException {
 
@@ -112,7 +97,6 @@ public class FileSystemValidator {
         Path parent = directory.getParent();
 
         if (parent != null) {
-
             Path expectedPath = parent.toRealPath()
                     .resolve(directory.getFileName());
 

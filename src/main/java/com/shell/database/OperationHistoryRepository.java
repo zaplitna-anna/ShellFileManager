@@ -1,8 +1,8 @@
 package com.shell.database;
 
+import com.shell.filesystem.event.FileSystemEventType;
 import com.shell.model.OperationHistoryEntry;
 import com.shell.model.OperationStatus;
-import com.shell.observer.FileSystemEventType;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

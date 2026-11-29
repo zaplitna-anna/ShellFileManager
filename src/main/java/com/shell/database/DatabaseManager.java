@@ -14,7 +14,6 @@ public class DatabaseManager {
     private final String connectionUrl;
 
     public DatabaseManager() {
-
         String localAppData =
                 System.getenv("LOCALAPPDATA");
 
@@ -27,7 +26,6 @@ public class DatabaseManager {
                     Path.of(localAppData, "Shell");
 
         } else {
-
             applicationDirectory =
                     Path.of(
                             System.getProperty("user.home"),

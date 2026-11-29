@@ -1,8 +1,8 @@
 package com.shell.view.dialog;
 
-import com.shell.icons.AppIconProvider;
 import com.shell.model.FileSystemItem;
 import com.shell.model.SearchMode;
+import com.shell.view.icons.AppIconProvider;
 
 import java.nio.file.Path;
 import java.util.List;

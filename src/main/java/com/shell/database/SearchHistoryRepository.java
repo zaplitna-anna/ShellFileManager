@@ -123,7 +123,6 @@ public class SearchHistoryRepository {
                 history.add(entry);
             }
         }
-
         return history;
     }
 }

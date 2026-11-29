@@ -1,13 +1,14 @@
 package com.shell.service;
 
 import com.shell.database.SearchHistoryRepository;
-import com.shell.facade.FileSystemFacade;
+import com.shell.filesystem.FileSystemFacade;
 import com.shell.model.FileSystemItem;
+import com.shell.model.SearchHistoryEntry;
 import com.shell.model.SearchMode;
 import com.shell.operation.CancellationToken;
-import com.shell.strategy.search.ExactSearchStrategy;
-import com.shell.strategy.search.PartialSearchStrategy;
-import com.shell.strategy.search.SearchStrategy;
+import com.shell.search.ExactSearchStrategy;
+import com.shell.search.PartialSearchStrategy;
+import com.shell.search.SearchStrategy;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -16,8 +17,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
-import com.shell.model.SearchHistoryEntry;
 
 public class SearchService {
 

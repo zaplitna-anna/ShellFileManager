@@ -1,15 +1,11 @@
 package com.shell.controller;
 
-import com.shell.observer.OperationProgressPublisher;
 import com.shell.operation.CancellationToken;
 import com.shell.operation.OperationContext;
+import com.shell.operation.progress.OperationProgressPublisher;
 import com.shell.view.MainView;
 import com.shell.view.dialog.AlertDialogs;
 import com.shell.view.dialog.OperationProgressDialog;
-
-import javafx.concurrent.Task;
-import javafx.scene.control.Alert;
-import javafx.stage.Window;
 
 import java.io.IOException;
 import java.util.Objects;
@@ -17,6 +13,10 @@ import java.util.concurrent.CancellationException;
 import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import javafx.concurrent.Task;
+import javafx.scene.control.Alert;
+import javafx.stage.Window;
 
 public class BackgroundOperationExecutor {
     private static final Logger LOGGER =
@@ -97,7 +97,6 @@ public class BackgroundOperationExecutor {
             Throwable error = task.getException();
 
             if (error instanceof CancellationException) {
-
                 view.setStatus(
                         "Операцію скасовано. "
                                 + "Виконані зміни збережено."
@@ -121,19 +120,16 @@ public class BackgroundOperationExecutor {
                                     + "виникли додаткові помилки."
                     );
                 }
-
                 return;
             }
 
             if (error instanceof Exception exception) {
-
                 alerts.showOperationError(
                         errorHeader,
                         exception
                 );
 
             } else {
-
                 LOGGER.log(
                         Level.SEVERE,
                         errorHeader,
@@ -147,7 +143,6 @@ public class BackgroundOperationExecutor {
                         "Виникла непередбачена помилка."
                 );
             }
-
             view.setStatus(failureMessage);
         });
 
@@ -166,7 +161,6 @@ public class BackgroundOperationExecutor {
             thread.start();
 
         } catch (RuntimeException exception) {
-
             finishOperation(progressPublisher, progressDialog);
 
             alerts.showOperationError(

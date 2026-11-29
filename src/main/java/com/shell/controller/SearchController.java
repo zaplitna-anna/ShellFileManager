@@ -1,29 +1,29 @@
 package com.shell.controller;
 
 import com.shell.model.FileSystemItem;
+import com.shell.model.SearchHistoryEntry;
 import com.shell.model.SearchMode;
 import com.shell.operation.CancellationToken;
 import com.shell.service.SearchService;
+import com.shell.util.OperationErrorFormatter;
 import com.shell.view.dialog.AlertDialogs;
 import com.shell.view.dialog.SearchDialog;
-import com.shell.model.SearchHistoryEntry;
 import com.shell.view.dialog.SearchHistoryDialog;
 
-import java.sql.SQLException;
-
-import javafx.concurrent.Task;
-import javafx.scene.control.Alert;
-import javafx.scene.control.TableRow;
-import javafx.scene.input.MouseButton;
-import javafx.stage.Window;
-
 import java.nio.file.Path;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+
+import javafx.concurrent.Task;
+import javafx.scene.control.Alert;
+import javafx.scene.control.TableRow;
+import javafx.scene.input.MouseButton;
+import javafx.stage.Window;
 
 public class SearchController {
 
@@ -67,7 +67,6 @@ public class SearchController {
 
 
     public void handleSearch() {
-
         FilePanelController panel =
                 activeControllerSupplier.get();
 
@@ -79,7 +78,6 @@ public class SearchController {
                     ownerSupplier.get(),
                     "Не визначено каталог пошуку."
             );
-
             return;
         }
 
@@ -93,7 +91,6 @@ public class SearchController {
 
 
     public void handleSearchHistory() {
-
         try {
             List<SearchHistoryEntry> history =
                     searchService.getSearchHistory();
@@ -132,7 +129,6 @@ public class SearchController {
             );
 
         } catch (SQLException exception) {
-
             LOGGER.log(
                     Level.WARNING,
                     "Не вдалося отримати історію пошуку.",
@@ -205,11 +201,9 @@ public class SearchController {
                             );
                         }
                     });
-
                     return row;
                 }
         );
-
         dialog.showAndWait();
     }
 
@@ -243,7 +237,6 @@ public class SearchController {
             SearchDialog dialog,
             Path directory
     ) {
-
         if (cancellationToken != null) {
             return;
         }
@@ -254,7 +247,6 @@ public class SearchController {
             dialog.setStatus(
                     "Введіть пошуковий запит."
             );
-
             return;
         }
 
@@ -271,7 +263,6 @@ public class SearchController {
                     @Override
                     protected List<FileSystemItem> call()
                             throws Exception {
-
                         return searchService.search(
                                 directory,
                                 query,
@@ -325,11 +316,9 @@ public class SearchController {
                     "Не вдалося завершити пошук."
             );
 
-            String message =
-                    exception == null
-                            || exception.getMessage() == null
-                            ? "Виникла помилка під час пошуку."
-                            : exception.getMessage();
+            String message = exception instanceof Exception e
+                    ? OperationErrorFormatter.format(e)
+                    : "Виникла помилка під час пошуку.";
 
             showError(
                     dialog.getWindow(),
@@ -343,7 +332,6 @@ public class SearchController {
         dialog.setStatus(
                 "Виконується пошук..."
         );
-
         try {
             Thread thread = new Thread(
                     task,
@@ -390,7 +378,6 @@ public class SearchController {
     }
 
     private void finishSearch(SearchDialog dialog) {
-
         cancellationToken = null;
         dialog.setRunning(false);
     }
@@ -403,7 +390,6 @@ public class SearchController {
         if (cancellationToken != null) {
             return;
         }
-
         FileSystemItem item =
                 dialog.getSelectedItem();
 

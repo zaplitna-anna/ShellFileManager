@@ -3,12 +3,9 @@ package com.shell.controller;
 import com.shell.model.FileSystemItem;
 import com.shell.model.FileSystemItemType;
 import com.shell.service.FileOperationService;
-import com.shell.service.NavigationService;
 import com.shell.view.MainView;
 import com.shell.view.dialog.AlertDialogs;
 import com.shell.view.dialog.FileOperationDialogs;
-
-import javafx.stage.Window;
 
 import java.io.IOException;
 import java.nio.file.InvalidPathException;
@@ -16,6 +13,8 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
+
+import javafx.stage.Window;
 
 public class FileOperationController {
     private final MainView view;
@@ -72,7 +71,6 @@ public class FileOperationController {
                             );
 
                         } else {
-
                             fileOperationService.createFile(
                                     directory,
                                     result.name()
@@ -113,7 +111,6 @@ public class FileOperationController {
                     "Перейменування",
                     "Виберіть один файл або каталог."
             );
-
             return;
         }
 
@@ -176,7 +173,6 @@ public class FileOperationController {
                     "Виберіть файли або каталоги "
                             + "для копіювання."
             );
-
             return;
         }
 

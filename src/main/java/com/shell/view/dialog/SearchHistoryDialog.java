@@ -1,8 +1,8 @@
 package com.shell.view.dialog;
 
-import com.shell.icons.AppIconProvider;
 import com.shell.model.SearchHistoryEntry;
 import com.shell.model.SearchMode;
+import com.shell.view.icons.AppIconProvider;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -243,7 +243,6 @@ public class SearchHistoryDialog {
     }
 
     private void configureControls() {
-
         repeatButton.setDisable(true);
         repeatButton.setDefaultButton(true);
 
@@ -257,7 +256,6 @@ public class SearchHistoryDialog {
     }
 
     private void selectEntry() {
-
         SearchHistoryEntry entry =
                 historyTable.getSelectionModel()
                         .getSelectedItem();
@@ -269,11 +267,8 @@ public class SearchHistoryDialog {
     }
 
     public SearchHistoryEntry showAndWait() {
-
         selectedEntry = null;
-
         stage.showAndWait();
-
         return selectedEntry;
     }
 }

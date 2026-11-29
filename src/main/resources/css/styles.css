@@ -88,10 +88,6 @@
     -fx-background-radius: 6px;
 }
 
-/* Активна файлова панель */
-.file-panel:active {
-    -fx-border-color: #8971b8;
-}
 
 /* Розділювач між панелями */
 .split-pane {
@@ -224,10 +220,6 @@
 
 .table-row-cell:filled:selected {
     -fx-background-color: #e9e3f0;
-}
-
-.file-panel:active .table-row-cell:filled:selected {
-    -fx-background-color: #e3d9f5;
 }
 
 .table-cell {

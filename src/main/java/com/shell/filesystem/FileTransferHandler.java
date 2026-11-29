@@ -48,7 +48,6 @@ public class FileTransferHandler {
             Path destinationDirectory,
             OperationContext context
     ) throws IOException {
-
         Objects.requireNonNull(
                 sourcePaths,
                 "Список шляхів не може бути null."
@@ -446,7 +445,6 @@ public class FileTransferHandler {
             context.addProcessedItems(1);
 
         } else {
-
             copy(
                     normalizedSource,
                     normalizedDestination,
@@ -673,7 +671,6 @@ public class FileTransferHandler {
 
             throw exception;
         }
-
         context.markFileSystemChanged();
         context.addProcessedItems(1);
     }
